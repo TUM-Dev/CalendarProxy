@@ -1,104 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta
-      name="viewport"
-      content="width=device-width,
-    initial-scale=1.0,
-    maximum-scale=1.0,
-    user-scalable=no"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css"
-    />
-    <link rel="stylesheet" href="/files/static/style.css" />
-    <script src="/files/static/main.js"></script>
-    <title>TUM Calendar Proxy - clean, structured calendar entries</title>
-  </head>
-  <body>
-    <a
-      class="github-fork-ribbon"
-      href="https://github.com/TUM-Dev/CalendarProxy/"
-      data-ribbon="Contribute on GitHub"
-      title="Contribute on GitHub"
-      >Contribute on GitHub</a
-    >
-    <div class="main">
-      <div class="container-md container">
-        <h1>TUM Calendar Proxy</h1>
-        <img
-          src="/files/static/showcase.png"
-          alt="New and old representation of the calender"
-        />
-
-        <h2>About</h2>
-        <p>
-          Nice and easy proxy to remove some clutter from the TUM online iCal
-          export. E.g.:
-        </p>
-        <ul>
-          <li>
-            Shorten Lesson Names like 'Grundlagen Betriebssysteme und
-            Systemsoftware' → 'GBS'
-          </li>
-          <li>
-            Adds locations, which are understood by Google Maps / Google Now
-          </li>
-          <li>Replaces 'Tutorübung' with 'TÜ'</li>
-          <li>Remove event duplicates due to multiple rooms</li>
-          <li>Allows you to hide courses in your calendar without de-registering in TUMOnline</li>
-        </ul>
-
-        <h2>HowTo</h2>
-        <ol>
-          <li>
-            Navigate to your calendar in TUMOnline and grab the URL via the
-            'Veröffentlichen' button
-          </li>
-          <li>
-            <label for="tumCalLink">Provide your calendar link:</label>
-            <div class="inputWrapper">
-              <input
-                type="url"
-                id="tumCalLink"
-                placeholder="https://campus.tum.de/tumonlinej/ws/termin/ical?pStud=abc&pToken=xyz"
-                oninput="reloadCourses()"
-              />
-              <button id="generateLinkBtn" onclick="generateLink()">
-                Generate & Copy
-              </button>
-            </div>
-          </li>
-          <li>The link is now copied to your clipboard!</li>
-          <li>Profit!</li>
-          <li>
-            Go to Google Calendar (or similar) and import the resulting url
-          </li>
-        </ol>
-
-        <div id="courseAdjustDiv" hidden>
-          <h2>Adjust Courses</h2>
-          <p>
-            You can hide courses from your calendar by un-ticking the checkmarks next to them. This allows you to clean up your calendar without deregistering from the course in TUMOnline. Make sure to click the "Generate & Copy" button again after you have made your changes.
-          </p>
-          <ul id="courseAdjustList"></ul>
-        </div>
-
-        <h3>Contribute / Suggest</h3>
-        If you want to suggest something create an issue at
-        <a href="https://github.com/TUM-Dev/CalendarProxy/issues">GitHub</a>
-
-        <br />
-        <br />
-
-        <span style="font-size: 10px; color: #aaa"
-          >Version v2.0 -
-          <a href="https://github.com/TUM-Dev/CalendarProxy/commits/master"
-            >Changelog</a
-          ></span
-        >
-      </div>
+<head>
+    <meta charset="utf-8">
+    <title>TUM Calendar Proxy | Clean, structured calendar entries</title>
+    <meta name="description" content="Clean up your TUMonline calendar: short course names, proper locations, no duplicates, and hide courses without de-registering.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+    <script>
+        try { var mode = localStorage.getItem("theme"); } catch (e) {}
+        if (mode === "dark" || mode === "light") document.documentElement.dataset.theme = mode;
+        document.documentElement.dataset.mode = mode === "dark" || mode === "light" ? mode : "auto";
+    </script>
+    <link rel="preload" href="/files/static/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/files/static/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/files/static/style.css">
+    <script src="/files/static/main.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="wrap topbar">
+        <h1 class="wordmark wordmark-big">cal.tum<span>.app</span></h1>
+        <nav class="topnav" aria-label="Site">
+            <a class="topnav-link" href="https://github.com/TUM-Dev/CalendarProxy/" aria-label="Source code on GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+            <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Change theme"><svg class="icon icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a.5.5 0 0 0-.65-.6A9.5 9.5 0 1 0 21.6 15.15a.5.5 0 0 0-.6-.65Z"/></svg><svg class="icon icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="icon icon-auto" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 21a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+            <a class="button hide-sm" href="https://github.com/TUM-Dev/CalendarProxy/issues">Suggest a feature</a>
+        </nav>
     </div>
-  </body>
+</header>
+
+<section class="hero">
+    <div class="wrap hero-body">
+        <h2 class="hero-title">Your TUMonline calendar, without the clutter.</h2>
+        <p class="hero-lede">Paste your calendar link and get a clean one back. Short course names, rooms that map apps understand, and no duplicate events.</p>
+
+        <form class="linkform" id="linkForm" novalidate>
+            <label class="field-label" for="tumCalLink">Your TUMonline calendar link</label>
+            <div class="linkbox">
+                <svg class="icon linkbox-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
+                <input type="url" id="tumCalLink" placeholder="https://campus.tum.de/tumonlinej/ws/termin/ical?pStud=…&amp;pToken=…" autocomplete="off" spellcheck="false" aria-describedby="linkStatus" enterkeyhint="go">
+                <button class="button button-big" type="submit" id="generateLinkBtn">Generate &amp; Copy</button>
+            </div>
+            <p class="field-status" id="linkStatus" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</section>
+
+<main class="wrap" id="main">
+    <section class="group" id="courseAdjustDiv" aria-labelledby="courses-title" hidden>
+        <div class="group-head">
+            <h2 class="group-title" id="courses-title">Your courses</h2>
+            <span class="count" id="courseCount"></span>
+            <span class="summary-hint">Untick a course to hide it. You stay registered in TUMonline.</span>
+        </div>
+        <ul class="rows courses" id="courseAdjustList"></ul>
+        <p class="group-foot">Changed something? Press <strong>Generate &amp; Copy</strong> again to get the updated link.</p>
+    </section>
+
+    <div class="columns">
+        <section class="group" aria-labelledby="howto-title">
+            <div class="group-head"><h2 class="group-title" id="howto-title">How it works</h2></div>
+            <ol class="steps">
+                <li class="step">
+                    <span class="step-num">1</span>
+                    <div><p class="step-title">Get your link from TUMonline</p>
+                    <p class="desc">Open your calendar in <a href="https://campus.tum.de/">TUMonline</a> and press <strong>Veröffentlichen</strong> (publish) to get the iCal URL.</p></div>
+                </li>
+                <li class="step">
+                    <span class="step-num">2</span>
+                    <div><p class="step-title">Paste it above</p>
+                    <p class="desc">Press <strong>Generate &amp; Copy</strong>. The new link is copied to your clipboard. Your courses show up so you can hide some.</p></div>
+                </li>
+                <li class="step">
+                    <span class="step-num">3</span>
+                    <div><p class="step-title">Subscribe in your calendar app</p>
+                    <p class="desc">Add the link as a subscription, not a one-off import, so it stays up to date.</p></div>
+                </li>
+            </ol>
+
+            <ul class="rows apps">
+                <li class="row"><span class="app-name">Google Calendar</span><span class="desc">Other calendars → + → From URL</span></li>
+                <li class="row"><span class="app-name">Apple Calendar</span><span class="desc">File → New Calendar Subscription</span></li>
+                <li class="row"><span class="app-name">Outlook</span><span class="desc">Add calendar → Subscribe from web</span></li>
+            </ul>
+        </section>
+
+        <section class="group" aria-labelledby="about-title">
+            <div class="group-head"><h2 class="group-title" id="about-title">What it cleans up</h2></div>
+
+            <figure class="showcase">
+                <img src="/files/static/showcase.png" width="512" height="237" alt="The same event before and after: “Tutorübungen zu Grundlagen: Datenbanken (IN0008) UE, Gruppe 22” in room 00.08.036 becomes “TÜ zu G: Datenbanken” at Boltzmannstraße 3, 85748 Garching bei München.">
+                <figcaption>Left: straight from TUMonline. Right: through cal.tum.app.</figcaption>
+            </figure>
+
+            <ul class="rows features">
+                <li class="row"><span class="slug">Short names</span><span class="desc">“Tutorübungen zu Grundlagen: Datenbanken (IN0008) UE, Gruppe 22” becomes “TÜ zu G: Datenbanken”.</span></li>
+                <li class="row"><span class="slug">Real locations</span><span class="desc">Room codes become addresses that Google Maps and your phone understand. The room and a NavigaTUM link move into the event notes.</span></li>
+                <li class="row"><span class="slug">Shorter types</span><span class="desc">“Tutorübung” becomes “TÜ”, and so on.</span></li>
+                <li class="row"><span class="slug">No duplicates</span><span class="desc">One event per slot, even when a lecture is listed in several rooms.</span></li>
+                <li class="row"><span class="slug">Hide courses</span><span class="desc">Drop courses from your calendar without de-registering in TUMonline.</span></li>
+            </ul>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <p>Run by students in <a href="https://tum.dev">TUM Dev</a>. Not an official TUM website.</p>
+        <nav class="footer-links" aria-label="Footer">
+            <a href="https://github.com/TUM-Dev/CalendarProxy/issues">Report an issue</a>
+            <a href="https://github.com/TUM-Dev/CalendarProxy/">Source code</a>
+            <a href="https://github.com/TUM-Dev/CalendarProxy/commits/master">Changelog</a>
+            <span>v2.0</span>
+        </nav>
+    </div>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
 </html>
