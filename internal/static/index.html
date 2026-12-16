@@ -39,7 +39,7 @@
             <label class="field-label" for="tumCalLink">Your TUMonline calendar link</label>
             <div class="linkbox">
                 <svg class="icon linkbox-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
-                <input type="url" id="tumCalLink" placeholder="https://campus.tum.de/tumonlinej/ws/termin/ical?pStud=…&amp;pToken=…" autocomplete="off" spellcheck="false" aria-describedby="linkStatus" enterkeyhint="go">
+                <input type="url" id="tumCalLink" placeholder="https://campus.tum.de/tumonlinej/ws/termin/ical?pStud=...&amp;pToken=..." autocomplete="off" spellcheck="false" aria-describedby="linkStatus" enterkeyhint="go">
                 <button class="button button-big" type="submit" id="generateLinkBtn">Generate &amp; Copy</button>
             </div>
             <p class="field-status" id="linkStatus" role="status" aria-live="polite"></p>
@@ -80,9 +80,9 @@
             </ol>
 
             <ul class="rows apps">
-                <li class="row"><span class="app-name">Google Calendar</span><span class="desc">Other calendars → + → From URL</span></li>
-                <li class="row"><span class="app-name">Apple Calendar</span><span class="desc">File → New Calendar Subscription</span></li>
-                <li class="row"><span class="app-name">Outlook</span><span class="desc">Add calendar → Subscribe from web</span></li>
+                <li class="row"><span class="app-name">Google Calendar</span><span class="desc">Other calendars <svg class="icon icon-step" role="img" aria-label="then" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg> + <svg class="icon icon-step" role="img" aria-label="then" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg> From URL</span></li>
+                <li class="row"><span class="app-name">Apple Calendar</span><span class="desc">File <svg class="icon icon-step" role="img" aria-label="then" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg> New Calendar Subscription</span></li>
+                <li class="row"><span class="app-name">Outlook</span><span class="desc">Add calendar <svg class="icon icon-step" role="img" aria-label="then" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg> Subscribe from web</span></li>
             </ul>
         </section>
 
@@ -90,14 +90,14 @@
             <div class="group-head"><h2 class="group-title" id="about-title">What it cleans up</h2></div>
 
             <figure class="showcase">
-                <img src="/files/static/showcase.png" width="512" height="237" alt="The same event before and after: “Tutorübungen zu Grundlagen: Datenbanken (IN0008) UE, Gruppe 22” in room 00.08.036 becomes “TÜ zu G: Datenbanken” at Boltzmannstraße 3, 85748 Garching bei München.">
+                <img src="/files/static/showcase.png" width="512" height="237" alt="The same event before and after: &quot;Tutorübungen zu Grundlagen: Datenbanken (IN0008) UE, Gruppe 22&quot; in room 00.08.036 becomes &quot;TÜ zu G: Datenbanken&quot; at Boltzmannstraße 3, 85748 Garching bei München.">
                 <figcaption>Left: straight from TUMonline. Right: through cal.tum.app.</figcaption>
             </figure>
 
             <ul class="rows features">
-                <li class="row"><span class="slug">Short names</span><span class="desc">“Tutorübungen zu Grundlagen: Datenbanken (IN0008) UE, Gruppe 22” becomes “TÜ zu G: Datenbanken”.</span></li>
+                <li class="row"><span class="slug">Short names</span><span class="desc">&quot;Tutorübungen zu Grundlagen: Datenbanken (IN0008) UE, Gruppe 22&quot; becomes &quot;TÜ zu G: Datenbanken&quot;.</span></li>
                 <li class="row"><span class="slug">Real locations</span><span class="desc">Room codes become addresses that Google Maps and your phone understand. The room and a NavigaTUM link move into the event notes.</span></li>
-                <li class="row"><span class="slug">Shorter types</span><span class="desc">“Tutorübung” becomes “TÜ”, and so on.</span></li>
+                <li class="row"><span class="slug">Shorter types</span><span class="desc">&quot;Tutorübung&quot; becomes &quot;TÜ&quot;, and so on.</span></li>
                 <li class="row"><span class="slug">No duplicates</span><span class="desc">One event per slot, even when a lecture is listed in several rooms.</span></li>
                 <li class="row"><span class="slug">Hide courses</span><span class="desc">Drop courses from your calendar without de-registering in TUMonline.</span></li>
             </ul>

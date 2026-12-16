@@ -91,7 +91,7 @@ function reloadCourses() {
     const url = new URL("api/courses", window.location.origin);
     url.search = queryParams;
 
-    setStatus("Looking up your courses…");
+    setStatus("Looking up your courses...");
     fetch(url)
         .then(response => {
             if (response.ok) {
@@ -184,7 +184,7 @@ function showToast(message) {
     toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
 }
 
-// Theme toggle: cycles dark → light → auto (follow the system), and remembers the choice.
+// Theme toggle: cycles dark -> light -> auto (follow the system), and remembers the choice.
 // The inline script in the page head sets data-mode (and data-theme) before first paint.
 function initThemeToggle() {
     const root = document.documentElement;

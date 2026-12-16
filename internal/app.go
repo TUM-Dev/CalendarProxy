@@ -167,19 +167,6 @@ func getUrl(c *gin.Context) string {
 	pers := c.Query("pPers")
 	token := c.Query("pToken")
 	if (stud == "" && pers == "") || token == "" {
-		// Missing parameters: just serve our landing page
-		f, err := static.Open("static/index.html")
-		if err != nil {
-			sentry.CaptureException(err)
-			c.AbortWithStatusJSON(http.StatusInternalServerError, err)
-			return ""
-		}
-
-		if _, err := io.Copy(c.Writer, f); err != nil {
-			sentry.CaptureException(err)
-			c.AbortWithStatusJSON(http.StatusInternalServerError, err)
-			return ""
-		}
 		return ""
 	}
 	if stud == "" {
@@ -214,6 +201,17 @@ func getCalendar(ctx *gin.Context) ([]byte, map[string]bool, error) {
 
 // handleIcal returns a filtered calendar with all courses that are currently offered on campus.
 func (a *App) handleIcal(ctx *gin.Context) {
+	if getUrl(ctx) == "" {
+		// Missing parameters: just serve our landing page
+		page, err := static.ReadFile("static/index.html")
+		if err != nil {
+			sentry.CaptureException(err)
+			ctx.AbortWithStatus(http.StatusInternalServerError)
+			return
+		}
+		ctx.Data(http.StatusOK, "text/html; charset=utf-8", page)
+		return
+	}
 	allEvents, hiddenCourses, err := getCalendar(ctx)
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, err)
